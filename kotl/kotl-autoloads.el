@@ -74,7 +74,7 @@ Export a koutline buffer or file in EXPORT-FROM to html format in OUTPUT-TO.
 By default, this retains newlines within cells as they are.  With
 optional prefix arg, SOFT-NEWLINES-FLAG, hard newlines are not
 used.  Also converts Urls and Klinks into Html hyperlinks.
-!! STILL TODO:
+!! STILL TODO / FIX:
   Make delimited pathnames into file links (but not if within klinks).
   Copy attributes stored in cell 0 and attributes from each cell.
 
