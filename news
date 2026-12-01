@@ -3,13 +3,114 @@
 `======================================================================'
 
 
-1 V9.3.2
+1 V9.3.3
 ════════
 
   `======================================================================'
 
 
-1.1 BUTTONS  (See ).
+1.1 ACTION AND ASSIST KEYS  (See "(hyperbole)Smart Keys").
+──────────────────────────────────────────────────────────
+
+  *** smart-org: In Org mode, with set to :buttons, ensure opening and
+      closing quotes select the delimited region.  Previously, this
+      worked only on closing quotes.
+
+  *** Reload Smart Keys: {M-RET} at the beginning of the top-level
+      minibuffer menu reloads the Smart Key functions for times when the
+      code is updated.  Now it includes reloading of the Option, HyRolo
+      and HyWiki menus as well as the minibuffer menu keymap.  It also
+      resets the Hyperbole version number in menus in case it has
+      changed.
+
+
+1.2 BUTTONS  (See ).
+────────────────────
+
+  *** Lambda Function Actions: Add initial support for using lambda
+      functions as button actions.
+
+
+1.3 DOCUMENTATION  (See "README.md").
+─────────────────────────────────────
+
+  *** Copy Code: Add copy buttons for use with Hyperbole use-package
+      code in Hyperbole Manual and README.md.html.
+
+
+1.4 HYWIKI  (See ).
+───────────────────
+
+  *** Export to HTML: Ensure HyWikiWord links are exported even when
+  `hywiki-mode' is disabled.
+
+
+1.5 KOUTLINER  (See ).
+──────────────────────
+
+  *** Klinks: Converted all EXAMPLE.kotl klinks from use @ to #, as that
+      is the new standard.  Disallow whitespace after # if there are no
+      angle bracket delimiters around the klink.
+
+  *** Export to HTML: Add export support for klinks that use # rather
+      than @, e.g. <#2a=015>.
+
+  *** Export to HTML: Update man/hyperbole.css to include 10 pixel left
+      and right margins and to set width properly to 100% for adaptive
+      display.
+
+
+1.6 MENUS  (See ).
+──────────────────
+
+  *** Minibuffer Menu Changes:
+
+  **** HyRolo coPy: Add "coPy" to prompt for and copy a HyRolo entry
+       link to the 'kill-ring' and clipboard (on Hyperbole pulldown
+       menu, it is: Choose-and-Copy-Entry-Link).
+
+  **** HyRolo Link: Add Link menu entry and doc for choosing and
+       inserting an implicit link to a HyRolo entry (on Hyperbole
+       pulldown menu, it is: Insert-Entry-Link-at-Point).
+
+
+1.7 PROGRAMMING INTERFACE CHANGES  (See ).
+──────────────────────────────────────────
+
+  *** hsys-org-format-heading: Rename from 'hywiki-org-format-heading'
+      so can be used in both HyWiki and HyRolo.
+
+  *** hyrolo-fgrep: Make 2nd call to 'hyrolo-fgrep-logical' capture
+      'total-matches'.
+
+  *** hyrolo-grep-file, hyrolo-grep-file, hyrolo-fgrep, hyrolo-grep: Use
+      'max-matches' value of :link to return a list of the first
+      matching entry parts: (absolute-path-or-buffer-name-of-entry
+      entry-headline) or nil when no entry is found.
+
+  *** Makefile (release): Semi-automated target for creating a release.
+  	     (release-pre-check): Prompt user if relevant preparations
+  	     have been made for a release.
+
+
+1.8 TEST CASES  (See ).
+───────────────────────
+
+  *** kotl-mode–org-cycling: Add tests for Org-style visibility cycling
+      in the Koutliner.
+
+  *** kotl-mode–insert-initial-tab-in-cell-row): Add this test.
+
+  `======================================================================'
+
+
+2 V9.3.2
+════════
+
+  `======================================================================'
+
+
+2.1 BUTTONS  (See ).
 ────────────────────
 
   *** Hyperbole buttons can now be wrapped in double square bracket org
@@ -22,90 +123,5 @@
   highlighting and the activation of Org links via {C-c C-o}.  Of
   course, the Action Key will activate these buttons as well.
 
-  Since Emacs Lisp sybmols are Hyperbole buttons, you can make links to
-  both function and variable definitons just by wrapping their names in
-  Org delimiters.  For example, or .
-
-
-1.2 DOCUMENTATION
-─────────────────
-
-  *** : HY-NEWS has been renamed to HY-NEWS.org.
-
-  When an Org link with an embedded button is activated with {C-c C-o}
-  and Hyperbole has not yet been loaded but is installed, it will
-  autoload Hyperbole to run the action for the button.
-
-  *** : Add missing entries from the current HyWiki menu.
-
-
-1.3 PROGRAMMING INTERFACE CHANGES  (See ).
-──────────────────────────────────────────
-
-  *** Add for use in .  Used in "README.md".
-
-  `======================================================================'
-
-
-2 V9.3.1
-════════
-
-  `======================================================================'
-
-
-2.1 ACTION TYPES  (See ).
-─────────────────────────
-
-  *** : Improve documentation and variable naming in this actype that
-      activates a series of local or global Hyperbole buttons by name.
-
-
-2.2 DOCUMENTATION
-─────────────────
-
-  *** : Add a link to .  and add two recent article and video links:
-      [HyRolo: Records are Trees, Not Lines] [Implicit Buttons: Build
-      Your Hyperverse]
-
-  *** : Reprioritize single line region and link to Koutline kcell as
-      the first two highest priority types in the table.
-
-  *** and : Add {C-c ; h} into the key binding table.  Also, change C-0
-      to M-0 and C–1 to M–1 since control digits don't typically work on
-      a terminal.
-
-  *** and : Move {C-c C-]} to {C-c [}.
-
-  *** and : Move {C-c ; b} to {C-c ]}.
-
-  *** : Move {C-c C-c} to {C-c ; b} to match with {C-c ; c} binding.
-
-  *** : In (defil search-git-log), change to use curly braces instead of
-      square brackets so it can be embedded within Org links.
-
-  *** : Add a commented out setting that shows all of the note taking
-      systems that can be quickly full-text searched with HyRolo with no
-      indexing.
-
-  *** : Add description of the use and setting of this custom option.
-
-  *** : Add optional setting that enables highlighting Hyperbole buttons
-      as Org links when wrapped in double square brackets.
-
-
-[HyRolo: Records are Trees, Not Lines] <https://youtu.be/5Oo_KqVcLFM>
-
-[Implicit Buttons: Build Your Hyperverse] <https://youtu.be/o2KMvSCXwlU>
-
-
-2.3 HYROLO  (See ).
-───────────────────
-
-  *** Optimize by filtering files to search with ripgrep/grep to only
-      those with at least one match.
-
-
-2.4 IMPLICIT BUTTONS  (See ).
-─────────────────────────────
-
-  …  …
+        Since Emacs Lisp sybmols are Hyperbole buttons, you can make …
+  …

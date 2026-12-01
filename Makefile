@@ -3,7 +3,7 @@
 # Author:       Bob Weiner
 #
 # Orig-Date:    15-Jun-94 at 03:42:38
-# Last-Mod:     27-Oct-26 at 09:17:17 by Bob Weiner
+# Last-Mod:     30-Nov-26 at 17:35:12 by Mats Lidell
 #
 # Copyright (C) 1994-2026  Free Software Foundation, Inc.
 # See the file HY-COPY for license information.
@@ -70,18 +70,18 @@
 #               To release a Hyperbole Emacs package. The release
 #               process uses a pre and a post step as documented below.
 #
-#		Pre:
-#                   If any distribution file names have changed, email ELPA maintainer and update Hyperbole
-#                   Hyperbole melpa recipe before doing anything else.
-#		    M-x hypb-release-update-version (Update all version strings except in Hyperbole.el)
-#                   make doc
-#                   make version
-#                   make pkg        # Eyeball that it looks right
-#		    -- Do all other preparations left for the release.
-#		    -- Commit and push all updates to master
-#		    make release-pre - Creates release branch, updates package version header,
-#			creates a PR with the changes for review.
-#
+#		Release Process:
+#                   1.  Create a new branch from master, e.g. pre-9.3.3
+#                   2.  If any distribution file names have changed, email ELPA maintainer and update Hyperbole
+#                       Hyperbole melpa recipe before doing anything else.
+#                   3.  M-x hypb-release-update-version (Update all version strings except in Hyperbole.el)
+#                   4.  make doc
+#                   5.  make version
+#                   6.  make pkg        # Eyeball that it looks right
+#                   7.  Commit and push all updates to master
+#                   8.  make release - Creates release branch, updates package version header,
+#                       creates a PR with the changes for review and does all of the Post-release steps.
+#               ----
 #		Post:
 #                   Approve and merge the PR from the pre step.
 #		    make release-post	- CAUTION: When this prompts to merge the tagged commit,
@@ -147,7 +147,7 @@
 
 # This ver setup won't work under any make except GNU make, so set it manually.
 #HYPB_VERSION = "`head -3 hversion.el | tail -1 | sed -e 's/.*|\(.*\)|.*/\1/'`"
-HYPB_VERSION = 9.3.2
+HYPB_VERSION = 9.3.3
 
 # Emacs executable used to byte-compile .el files into .elc's.
 # To override which executable is used from the commandline, do something like this:
@@ -178,7 +178,8 @@ TEXI2INFO = $(TEXICMD) --no-split -c ASCII_PUNCTUATION=1
 # TEXI2HTML = id-texi2html -html_only -number -split_chapter # InfoDock-specific command
 # TEXI2HTML = $(TEXICMD) --html --split=chapter # Chapter splitting doesn't seem to work in 6.0
 # TEXI2HTML = $(TEXICMD) --html --no-split --css-include="hyperbole.css"
-TEXI2HTML = $(TEXICMD) --html --no-split -c ASCII_PUNCTUATION=1 --css-include="texinfo-7.css"
+TEXI2HTML = $(TEXICMD) --html --no-split -c ASCII_PUNCTUATION=1 \
+	--css-include="texinfo-7.css" --css-include="copy-btn.css"
 
 # Command used to build the .pdf version of the user manual.
 TEXI2PDF = $(TEXICMD) --pdf --no-split -c ASCII_PUNCTUATION=1
@@ -448,6 +449,11 @@ clean:
 .PHONY: version
 version:
 	@echo ""
+	@if ! fgrep $(HYPB_VERSION) HY-NEWS.org 2>&1 >> /dev/null; then \
+	  echo "There is no news section for $(HYPB_VERSION) in HY-NEWS.org. Please add it!"; \
+	  echo ""; \
+	  exit 1; \
+	fi
 	@fgrep -L $(HYPB_VERSION) Makefile HY-ABOUT HY-NEWS.org README.in.md hversion.el man/hyperbole.texi > WRONG-VERSIONS
 	@# If any file(s) have wrong version number, print them and exit with code 1
 	@if [ -s WRONG-VERSIONS ]; then \
@@ -503,9 +509,13 @@ README.md README.md.html: README.in.md man/use-package Makefile
                     -e "s+[ \t]*\[man/use-package\](man/use-package)+cat man/use-package+e" README.md
 	# Generate README.md.html
 	cp -p README.in.md README.in.html
-	sed -i -e "s+^\[TOC\]++g" -e "s+\`\`\`elisp+<pre><code>+g" -e "s+\`\`\`+</pre></code>+g" \
+	sed -i -e "s+^\[TOC\]++g" \
                -e "s+[ \t]*\[man/use-package\](man/use-package)+cat man/use-package+e" README.in.html
-	pandoc --from=gfm-tex_math_dollars --to=html+gfm_auto_identifiers -o README.md.html README.in.html
+	pandoc --standalone --embed-resources \
+	  -V pagetitle="README.md" \
+	  --from=gfm-tex_math_dollars --to=html+gfm_auto_identifiers \
+	  --css=man/copy-btn.css --include-after-body=man/copy-btn.html \
+	  -o README.md.html README.in.html
 	rm README.in.html
 
 # website maintenance: "https://www.gnu.org/software/hyperbole/"
@@ -567,6 +577,36 @@ git-tag-release: sync-repos
 	git push origin hyperbole-$(HYPB_VERSION)
 	git push github_origin hyperbole-$(HYPB_VERSION)
 	@echo "Hyperbole $(HYPB_VERSION) is tagged as hyperbole-$(HYPB_VERSION)."
+
+define RELEASE_PRE_CHECK
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!! Have you remembered to do all of this ???                           !!!
+!!!                                                                     !!!
+!!! M-x hypb-release-update-version                                     !!!
+!!! make doc                                                            !!!
+!!! make version                                                        !!!
+!!! make pkg        => !!! Eyeball that it looks right !!!              !!!
+!!! -- Done all other preparations you can think of that is left        !!!
+!!!    relevant for this release?                                       !!!
+!!!                                                                     !!!
+!!! (AND FINALLY, MOST IMPORTANT)                                       !!!
+!!! Committed, pushed and merged all above updates to github_master ??? !!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+endef
+export RELEASE_PRE_CHECK
+
+.PHONY: release-pre-check
+release-pre-check:
+	@printf '%s\n' "$$RELEASE_PRE_CHECK"
+	$(call confirm,All preparations done?,YES)
+
+.PHONY: release
+release:
+	$(MAKE) release-pre-check
+	$(MAKE) release-pre
+	$(call confirm,...Wait for PR to be built and approved. Ready?,YES)
+	gh pr merge --squash
+	$(MAKE) release-post
 
 .PHONY: sync-repos
 sync-repos:
