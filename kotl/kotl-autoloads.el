@@ -334,6 +334,7 @@ With optional BACKWARD-FLAG, move backward if possible to get to valid position.
 
 ;;; Generated autoloads from kotl-orgtbl.el
 
+(autoload 'kotl-mode:setup-overriding-orgtbl-keymap "kotl-orgtbl")
 (register-definition-prefixes "kotl-orgtbl" '("kotl-mode" "org"))
 
 

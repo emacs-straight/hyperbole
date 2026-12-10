@@ -4,7 +4,7 @@
 ;; Maintainer:   Bob Weiner, Mats Lidell
 ;;
 ;; Orig-Date:     1-Jan-94
-;; Last-Mod:     30-Nov-26 at 16:35:08 by Mats Lidell
+;; Last-Mod:      9-Dec-26 at 10:35:16 by Bob Weiner
 ;;
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;
@@ -36,7 +36,7 @@
 ;;; Public variables
 ;;; ************************************************************************
 
-(defconst hyperb:version "9.3.3" "GNU Hyperbole revision number.")
+(defconst hyperb:version "9.3.4" "GNU Hyperbole revision number.")
 
 (defvar hyperb:mouse-buttons
   (if (or (and hyperb:microsoft-os-p (not (memq window-system '(w32 w64 x))))
@@ -154,7 +154,8 @@ support is available."
 	     ;; Hyperbole man directory to Info-directory-list.
 	     (info)
 	     (condition-case ()
-		 (Info-goto-node string)
+		 (progn (Info-goto-node string)
+                        (skip-syntax-forward "\\s-"))
 	       ;; If not found as a node, try as an index item.
 	       (error (id-info-item string))))
     (error "(id-info): Invalid Info argument, `%s'" string))))

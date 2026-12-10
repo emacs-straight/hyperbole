@@ -3,14 +3,37 @@
 `======================================================================'
 
 
-1 V9.3.3
+1 V9.3.4
 ════════
 
   `======================================================================'
 
 
-1.1 ACTION AND ASSIST KEYS  (See "(hyperbole)Smart Keys").
-──────────────────────────────────────────────────────────
+1.1 DOCUMENTATION  (See "README.md").
+─────────────────────────────────────
+
+  *** Copy Code: Make copy buttons work in Info and HTML versions of the
+      Hyperbole Manual.
+
+
+1.2 KOUTLINER  (See ).
+──────────────────────
+
+  *** hyrolo-kotl-mode: Add this simplified Koutliner emulation mode for
+      use in the HyRolo match buffer so Koutline entries are handled
+      properly just as Org and Markdown ones are.
+
+  `======================================================================'
+
+
+2 V9.3.3
+════════
+
+  `======================================================================'
+
+
+2.1 ACTION AND ASSIST KEYS  (See ).
+───────────────────────────────────
 
   *** smart-org: In Org mode, with set to :buttons, ensure opening and
       closing quotes select the delimited region.  Previously, this
@@ -24,28 +47,28 @@
       changed.
 
 
-1.2 BUTTONS  (See ).
+2.2 BUTTONS  (See ).
 ────────────────────
 
   *** Lambda Function Actions: Add initial support for using lambda
       functions as button actions.
 
 
-1.3 DOCUMENTATION  (See "README.md").
+2.3 DOCUMENTATION  (See "README.md").
 ─────────────────────────────────────
 
   *** Copy Code: Add copy buttons for use with Hyperbole use-package
       code in Hyperbole Manual and README.md.html.
 
 
-1.4 HYWIKI  (See ).
+2.4 HYWIKI  (See ).
 ───────────────────
 
   *** Export to HTML: Ensure HyWikiWord links are exported even when
   `hywiki-mode' is disabled.
 
 
-1.5 KOUTLINER  (See ).
+2.5 KOUTLINER  (See ).
 ──────────────────────
 
   *** Klinks: Converted all EXAMPLE.kotl klinks from use @ to #, as that
@@ -60,7 +83,7 @@
       display.
 
 
-1.6 MENUS  (See ).
+2.6 MENUS  (See ).
 ──────────────────
 
   *** Minibuffer Menu Changes:
@@ -74,7 +97,7 @@
        pulldown menu, it is: Insert-Entry-Link-at-Point).
 
 
-1.7 PROGRAMMING INTERFACE CHANGES  (See ).
+2.7 PROGRAMMING INTERFACE CHANGES  (See ).
 ──────────────────────────────────────────
 
   *** hsys-org-format-heading: Rename from 'hywiki-org-format-heading'
@@ -93,7 +116,7 @@
   	     have been made for a release.
 
 
-1.8 TEST CASES  (See ).
+2.8 TEST CASES  (See ).
 ───────────────────────
 
   *** kotl-mode–org-cycling: Add tests for Org-style visibility cycling
@@ -104,24 +127,13 @@
   `======================================================================'
 
 
-2 V9.3.2
+3 V9.3.2
 ════════
 
   `======================================================================'
 
 
-2.1 BUTTONS  (See ).
+3.1 BUTTONS  (See ).
 ────────────────────
 
-  *** Hyperbole buttons can now be wrapped in double square bracket org
-      link delimiters when in Org mode with the addition of a single
-      line to your Hyperbole use-package configuration:
-
-  (push #'hyperbole-activate-button org-open-link-functions)
-
-  Then you get all the Hyperbole button capabilities with the
-  highlighting and the activation of Org links via {C-c C-o}.  Of
-  course, the Action Key will activate these buttons as well.
-
-        Since Emacs Lisp sybmols are Hyperbole buttons, you can make …
-  …
+  …  …
