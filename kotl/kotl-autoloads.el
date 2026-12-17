@@ -121,7 +121,7 @@ optional argument, CHILDREN-FLAG, which when non-nil means insert imported cells
 as the initial set of children of the current cell, if any.
 
    `outline-mode'  - imported as an Emacs outline whose entries begin with
-                     asterisks; 
+                     asterisks;
    .kot
    .kotl           - imported as a structured koutline
 
